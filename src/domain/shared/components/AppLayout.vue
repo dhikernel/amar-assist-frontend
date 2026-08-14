@@ -99,7 +99,7 @@ nav a.router-link-active {
 
 main {
   padding: 1.5rem;
-  max-width: 75rem;
+  max-width: 95rem;
   margin: 0 auto;
 }
 </style>

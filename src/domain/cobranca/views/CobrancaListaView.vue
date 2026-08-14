@@ -109,7 +109,7 @@ onMounted(() => {
             :class="{ atrasada: cobranca.em_atraso }"
           >
             <td>{{ formatarCompetencia(cobranca.competencia) }}</td>
-            <td>{{ cobranca.contrato.cliente.nome }}</td>
+            <td class="cliente">{{ cobranca.contrato.cliente.nome }}</td>
             <td>{{ cobranca.tipo_rotulo }}</td>
             <td>{{ formatarData(cobranca.data_vencimento) }}</td>
             <td>
@@ -134,7 +134,7 @@ onMounted(() => {
                 class="secundario"
                 @click="store.pagar(cobranca)"
               >
-                Registrar pagamento
+                Pagar
               </button>
             </td>
           </tr>
@@ -307,10 +307,15 @@ table {
 
 th,
 td {
-  padding: 0.7rem 0.9rem;
+  padding: 0.7rem 0.8rem;
   text-align: left;
   border-bottom: 1px solid #e2e8f0;
   white-space: nowrap;
+}
+
+td.cliente {
+  white-space: normal;
+  min-width: 12rem;
 }
 
 th {
