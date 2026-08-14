@@ -2,12 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../domain/auth/stores/authStore'
 import LoginView from '../domain/auth/views/LoginView.vue'
 import InicioView from '../domain/shared/views/InicioView.vue'
+import ClienteListaView from '../domain/cliente/views/ClienteListaView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/login', name: 'login', component: LoginView, meta: { publica: true } },
     { path: '/', name: 'inicio', component: InicioView },
+    { path: '/clientes', name: 'clientes', component: ClienteListaView },
     { path: '/:pathMatch(.*)*', redirect: { name: 'inicio' } },
   ],
 })
