@@ -1,0 +1,23 @@
+name: amar-assist-frontend
+
+services:
+  # ---------------------------------------------------------------------------
+  # SPA compilado e servido pelo nginx.
+  #
+  # O back-end sobe no seu próprio compose (repositório amar-assist), então os
+  # dois projetos são independentes: este só precisa saber a URL da API.
+  # ---------------------------------------------------------------------------
+  web:
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://amar-assist.site/api}
+    image: amar-assist/frontend:1.0
+    container_name: amarassist_frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_HOST_PORT:-5173}:80"
+    # Resolve amar-assist.site para o host, permitindo que o container alcance
+    # o back-end publicado na máquina sem depender do arquivo hosts do sistema.
+    extra_hosts:
+      - "amar-assist.site:host-gateway"
