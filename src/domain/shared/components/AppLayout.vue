@@ -19,6 +19,7 @@ async function sair() {
       <nav>
         <RouterLink :to="{ name: 'inicio' }">Início</RouterLink>
         <RouterLink :to="{ name: 'clientes' }">Clientes</RouterLink>
+        <RouterLink :to="{ name: 'cobrancas' }">Cobrança</RouterLink>
       </nav>
 
       <div class="usuario">
